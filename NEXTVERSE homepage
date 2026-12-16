@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXTVERSE — Explore New Worlds</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b16;color:white;font-family:Arial,sans-serif}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #25283b}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+nav a{color:#ddd;text-decoration:none;margin-left:18px}
+main{max-width:1100px;margin:auto;padding:35px 20px}
+.hero{padding:55px 25px;background:linear-gradient(120deg,#252052,#101c38);border-radius:22px;text-align:center}
+.hero h1{font-size:clamp(35px,7vw,65px);margin:0 0 15px}
+.hero p{color:#d1d5e8;line-height:1.7}
+button{background:#8b5cf6;color:white;border:0;padding:12px 20px;border-radius:9px;cursor:pointer;font-weight:bold}
+input,textarea{width:100%;padding:13px;margin:8px 0;background:#171a2b;border:1px solid #393d57;border-radius:9px;color:white}
+section{margin-top:35px}
+h2{color:#c4b5fd}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#15182a;border:1px solid #292d45;padding:20px;border-radius:14px}
+.card p{color:#bbb;line-height:1.5}
+.tag{font-size:12px;color:#a78bfa}
+#worlds{margin-top:18px}
+footer{text-align:center;padding:35px;color:#85899f}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NEXTVERSE</div>
+<nav>
+<a href="#explore">Explore</a>
+<a href="#create">Create</a>
+<a href="#community">Community</a>
+</nav>
+</header>
+
+<main>
+<div class="hero">
+<h1>Discover Your Next World.</h1>
+<p>A new digital universe where people create worlds, share experiences and build communities.</p>
+<button onclick="document.getElementById('create').scrollIntoView({behavior:'smooth'})">Create Your World</button>
+</div>
+
+<section id="explore">
+<h2>Explore Worlds</h2>
+<p>Discover what people are creating.</p>
+<div class="grid" id="worlds">
+<div class="card"><span class="tag">CREATIVE WORLD</span><h3>Digital Art Universe</h3><p>Explore creativity and imagination.</p></div>
+<div class="card"><span class="tag">LEARNING WORLD</span><h3>Knowledge Galaxy</h3><p>Discover ideas and learn together.</p></div>
+<div class="card"><span class="tag">COMMUNITY WORLD</span><h3>Future Thinkers</h3><p>Connect with people who imagine the future.</p></div>
+</div>
+</section>
+
+<section id="create">
+<h2>Create Your World</h2>
+<div class="card">
+<input id="worldName" placeholder="Enter your world name">
+<textarea id="worldDescription" rows="3" placeholder="Describe your world"></textarea>
+<button onclick="createWorld()">Publish World</button>
+<p id="message"></p>
+</div>
+</section>
+
+<section id="community">
+<h2>Global Community</h2>
+<div class="card">
+<h3>One platform. Many worlds.</h3>
+<p>Meet creators, explore new interests and participate in digital experiences.</p>
+</div>
+</section>
+</main>
+
+<footer>© 2026 NEXTVERSE. Explore beyond the ordinary.</footer>
+
+<script>
+function createWorld(){
+const name=document.getElementById("worldName").value.trim();
+const description=document.getElementById("worldDescription").value.trim();
+const message=document.getElementById("message");
+if(!name||!description){
+message.textContent="Please enter both a name and description.";
+return;
+}
+const card=document.createElement("div");
+card.className="card";
+const title=document.createElement("h3");
+title.textContent=name;
+const paragraph=document.createElement("p");
+paragraph.textContent=description;
+const tag=document.createElement("span");
+tag.className="tag";
+tag.textContent="NEW CREATOR WORLD";
+card.append(tag,title,paragraph);
+document.getElementById("worlds").appendChild(card);
+document.getElementById("worldName").value="";
+document.getElementById("worldDescription").value="";
+message.textContent="Your world has been created!";
+}
+</script>
+</body>
+</html>
